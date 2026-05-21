@@ -57,4 +57,10 @@ public class Graph implements GraphComponent {
             edge.printInfo();
         }
     }
+
+    @Override
+    public String toString() {
+        return "Graph{nodes='" + nodes +
+                "', edges='" + edges + "'}";
+    }
 }

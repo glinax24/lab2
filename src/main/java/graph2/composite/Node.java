@@ -21,4 +21,10 @@ public class Node implements GraphComponent {
                         " | Описание: " + description
         );
     }
+
+    @Override
+    public String toString() {
+        return "Node{name='" + name +
+                "', description='" + description + "'}";
+    }
 }

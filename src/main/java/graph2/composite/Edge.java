@@ -31,4 +31,10 @@ public class Edge implements GraphComponent {
                         relation
         );
     }
+    @Override
+    public String toString() {
+        return "Edge{source='" + source + ", target=" + target +
+                "', description='" + relation + "'}";
+    }
+
 }

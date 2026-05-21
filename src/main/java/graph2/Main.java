@@ -5,8 +5,7 @@ import graph2.config.AppConfig;
 import graph2.composite.Graph;
 import graph2.builder.NodeBuilder;
 import graph2.builder.EdgeBuilder;
-import graph2.strategy.AdjacencyMatrixStrategy;
-import graph2.strategy.IncidenceMatrixStrategy;
+import graph2.service.GraphPrinter;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 import java.util.Scanner;
@@ -16,12 +15,13 @@ public class Main {
     public static void main(String[] args) {
 
         System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+
         AnnotationConfigApplicationContext context =
                 new AnnotationConfigApplicationContext(AppConfig.class);
 
         Graph graph = context.getBean(Graph.class);
-        AdjacencyMatrixStrategy adjStrategy = context.getBean(AdjacencyMatrixStrategy.class);
-        IncidenceMatrixStrategy incStrategy = context.getBean(IncidenceMatrixStrategy.class);
+        GraphPrinter printer =
+                context.getBean(GraphPrinter.class);
 
         Scanner scanner = new Scanner(System.in, java.nio.charset.StandardCharsets.UTF_8);
 
@@ -73,11 +73,11 @@ public class Main {
                         break;
 
                     case 4:
-                        command = new PrintAdjacencyCommand(graph, adjStrategy);
+                        printer.printAdjacency(graph);
                         break;
 
                     case 5:
-                        command = new PrintIncidenceCommand(graph, incStrategy);
+                        printer.printIncidence(graph);
                         break;
 
                     case 0:
